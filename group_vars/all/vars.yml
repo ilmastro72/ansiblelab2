@@ -1,0 +1,11 @@
+---
+# Variabili globali — punto di partenza Lab 2
+# Durante il lab sposterai queste variabili in roles/nginx/defaults/main.yml
+
+app_name:  "MyApp"
+http_port: 80
+app_owner: www-data
+app_dir:   /var/www/myapp
+
+# Referenza al vault (decommentare dopo aver creato vault.yml)
+# db_password: "{{ vault_db_password }}"

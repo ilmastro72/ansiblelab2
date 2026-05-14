@@ -1,0 +1,8 @@
+---
+app_name:  "MyApp"
+http_port: 80
+app_owner: www-data
+app_dir:   /var/www/myapp
+
+# Referenza vault (decommentare al Task 2)
+# db_password: "{{ vault_db_password }}"

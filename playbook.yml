@@ -1,0 +1,65 @@
+---
+# Lab 2 — Punto di partenza
+# Questo playbook monolitico e il risultato del Lab 1.
+# Il tuo obiettivo e convertirlo in un role riutilizzabile.
+#
+# Esecuzione:
+#   ansible-playbook playbook.yml --ask-vault-pass
+
+- name: Lab 2 — Configura webserver nginx
+  hosts: all
+  become: true
+
+  handlers:
+    - name: Riavvia nginx
+      ansible.builtin.service:
+        name: nginx
+        state: restarted
+
+    - name: Ricarica nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
+
+  tasks:
+
+    - name: Installa nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+      tags:
+        - install
+        - nginx
+
+    - name: Crea directory applicazione
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: '0755'
+        owner: "{{ app_owner }}"
+        group: "{{ app_owner }}"
+      tags:
+        - install
+        - config
+
+    - name: Avvia e abilita nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+      tags:
+        - install
+        - nginx
+
+    - name: Deploy pagina HTML da template
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: "{{ app_dir }}/index.html"
+        owner: "{{ app_owner }}"
+        group: "{{ app_owner }}"
+        mode: '0644'
+      notify: Riavvia nginx
+      tags:
+        - deploy
+        - html

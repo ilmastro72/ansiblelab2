@@ -1,0 +1,9 @@
+*.retry
+.vault_pass
+.vault_pass.txt
+inventory/group_vars/*/vault.yml.decrypted
+roles/external/
+collections/
+.DS_Store
+*.swp
+*~

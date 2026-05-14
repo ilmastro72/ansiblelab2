@@ -1,0 +1,4 @@
+# Crea vault.yml con:
+#   ansible-vault create inventory/group_vars/all/vault.yml
+# Contenuto:
+#   vault_db_password: "SuperSecret123"

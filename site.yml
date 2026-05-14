@@ -1,0 +1,12 @@
+---
+# Lab 2 — site.yml
+# Questo file e il playbook finale che userai dopo aver creato il role.
+# Per ora e vuoto — lo completerai nel Task 5 della guida.
+#
+# Struttura attesa al completamento del lab:
+#
+# - name: Configura webserver
+#   hosts: all
+#   become: true
+#   roles:
+#     - role: nginx
